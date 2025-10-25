@@ -91,7 +91,7 @@ function Home() {
         </div>
 
         {/* Call to Action */}
-        <Card className='bg-gradient-primary text-primary-foreground'>
+        {/* <Card className='bg-gradient-primary text-primary-foreground'>
           <CardHeader className='p-4 text-center sm:p-6'>
             <CardTitle className='mb-2 text-2xl sm:text-3xl'>
               Ready to Explore?
@@ -123,7 +123,7 @@ function Home() {
               </Link>
             </div>
           </CardContent>
-        </Card>
+        </Card> */}
       </div>
     </div>
   )

@@ -72,7 +72,7 @@ function Header() {
         <nav className='relative hidden items-center justify-center space-x-6 md:flex'>
           <NavigationMenu>
             <NavigationMenuList>
-              {NAV_ITEMS.map((item) => (
+              {NAV_ITEMS.map((item, index) => (
                 <NavigationMenuItem
                   key={item.title}
                   onMouseEnter={() => {
@@ -98,6 +98,7 @@ function Header() {
                       </NavigationMenuTrigger>
                       <NavigationMenuContent
                         isOpen={openMenu === item.title}
+                        direction={index === 0 ? 'right' : 'left'}
                         className='right-auto left-0'
                         onMouseEnter={() => {
                           if (closeTimeoutRef.current) {
@@ -221,7 +222,7 @@ function Header() {
                       <span className='xs:text-sm sm:text-base lg:text-lg 2xl:text-xl'>
                         Chế độ giao diện
                       </span>
-                      <ModeToggle />
+                      <AnimatedThemeToggler />
                     </div>
                   </div>
                 </div>
@@ -232,7 +233,7 @@ function Header() {
         </Sheet>
         {/* Avatar Theme*/}
         <div className='width-auto hidden items-center justify-between gap-3 space-x-4 md:flex'>
-          <ModeToggle />
+          {/* <ModeToggle /> */}
           <AnimatedThemeToggler />
           <DropdownMenu>
             <DropdownMenuTrigger>

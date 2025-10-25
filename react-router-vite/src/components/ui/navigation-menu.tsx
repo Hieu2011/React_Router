@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { ChevronDown } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { cn } from '~/lib/utils'
 
 const NavigationMenu = React.forwardRef<
@@ -77,24 +78,41 @@ const NavigationMenuTrigger = React.forwardRef<
 ))
 NavigationMenuTrigger.displayName = 'NavigationMenuTrigger'
 
-const NavigationMenuContent = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { isOpen?: boolean }
->(({ className, children, isOpen = false, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      'bg-popover text-popover-foreground absolute top-full left-0 mt-1.5 w-max overflow-hidden rounded-md border p-4 shadow-md transition-all duration-200 ease-in-out',
-      isOpen
-        ? 'scale-100 opacity-100'
-        : 'pointer-events-none scale-95 opacity-0',
-      className
+const NavigationMenuContent = ({
+  className,
+  children,
+  isOpen = false,
+  direction = 'left',
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: {
+  className?: string
+  children?: React.ReactNode
+  isOpen?: boolean
+  direction?: 'left' | 'right'
+  onMouseEnter?: React.MouseEventHandler<HTMLDivElement>
+  onMouseLeave?: React.MouseEventHandler<HTMLDivElement>
+}) => (
+  <AnimatePresence mode='wait'>
+    {isOpen && (
+      <motion.div
+        className={cn(
+          'bg-popover text-popover-foreground absolute top-full left-0 mt-1.5 w-max overflow-hidden rounded-md border p-4 shadow-md',
+          className
+        )}
+        initial={{ opacity: 0, x: direction === 'left' ? -30 : 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: direction === 'left' ? -30 : 30 }}
+        transition={{ duration: 0.3, ease: 'easeInOut' }}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+      >
+        {children}
+      </motion.div>
     )}
-    {...props}
-  >
-    {children}
-  </div>
-))
+  </AnimatePresence>
+)
 NavigationMenuContent.displayName = 'NavigationMenuContent'
 
 const NavigationMenuLink = React.forwardRef<

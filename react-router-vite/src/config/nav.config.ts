@@ -89,12 +89,12 @@ export const NAV_ITEMS: NavItem[] = [
       }
     ]
   },
-  {
-    title: 'Demo',
-    href: '/Demo',
-    description: 'Demo management',
-    icon: PawPrint
-  },
+  // {
+  //   title: 'Demo',
+  //   href: '/Demo',
+  //   description: 'Demo management',
+  //   icon: PawPrint
+  // },
   {
     title: 'Team',
     items: [
